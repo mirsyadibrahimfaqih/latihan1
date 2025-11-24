@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Hitung Grade Akademik</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      padding: 0;
+      background: #e7eff7;
+    }
+
+    header {
+      background: #0d6efd;
+      padding: 12px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 25px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #0d6efd;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      width: 100%;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 6px;
+      border: 1px solid #ced4da;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      background: #0d6efd;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    footer {
+      text-align: center;
+      color: gray;
+      padding: 20px;
+    }
+  </style>
+
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="index.html">Halaman Biodata</a>
+    <a href="grade.html">Halaman Grade</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <h2>Hitung Grade Akademik</h2>
+
+  <div class="card">
+
+    <div class="form-group">
+      <select id="matkul">
+        <option>Pemrograman Web</option>
+        <option>Basis Data</option>
+        <option>Algoritma</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <input type="number" id="tugas" placeholder="Tugas (20%)">
+    </div>
+
+    <div class="form-group">
+      <input type="number" id="kuis" placeholder="Kuis (15%)">
+    </div>
+
+    <div class="form-group">
+      <input type="number" id="uts" placeholder="UTS (25%)">
+    </div>
+
+    <div class="form-group">
+      <input type="number" id="uas" placeholder="UAS (35%)">
+    </div>
+
+    <div class="form-group">
+      <input type="number" id="absen" placeholder="Absensi (5%)">
+    </div>
+
+    <button onclick="hitungGrade()">Hitung Grade</button>
+
+  </div>
+
+  <br>
+
+  <div class="card">
+    <p><b>Nilai Akhir:</b> <span id="nilaiAkhir">-</span></p>
+    <p><b>Grade:</b> <span id="grade">-</span></p>
+  </div>
+
+</div>
+
+  <footer>
+    Rachmat Ramadhon – 202431194 – Praktikum 2
+  </footer>
+<script>
+  
+function hitungGrade() {
+  let tugas = Number(document.getElementById("tugas").value) * 0.20;
+  let kuis = Number(document.getElementById("kuis").value) * 0.15;
+  let uts = Number(document.getElementById("uts").value) * 0.25;
+  let uas = Number(document.getElementById("uas").value) * 0.35;
+  let absen = Number(document.getElementById("absen").value) * 0.05;
+
+  let total = tugas + kuis + uts + uas + absen;
+  document.getElementById("nilaiAkhir").innerText = total.toFixed(2);
+
+  let grade = "D";
+  if (total >= 81) grade = "A";
+  else if (total >= 70) grade = "B";
+  else if (total >= 60) grade = "C";
+
+  document.getElementById("grade").innerText = grade;
+}
+</script>
+
+</body>
+</html>
